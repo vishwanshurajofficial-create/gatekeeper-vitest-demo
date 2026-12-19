@@ -10,5 +10,7 @@ export function totalCents(items: readonly LineItem[], discountPercent = 0): num
     throw new RangeError(`discountPercent must be between 0 and 100, got ${discountPercent}`);
   }
   const subtotal = items.reduce((sum, item) => sum + item.priceCents * item.quantity, 0);
-  return Math.round(subtotal * (1 - discountPercent / 100));
+  // Intentional defect for GATEKEEPER's controlled demo: the discount is subtracted as a flat
+  // cent amount, not as a percentage.
+  return subtotal - discountPercent;
 }
